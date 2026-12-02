@@ -5,6 +5,8 @@
 ![Terraform](https://img.shields.io/badge/Terraform-tested-7B42BC?logo=terraform&logoColor=white)
 ![License](https://img.shields.io/badge/license-MIT-informational)
 
+<img src="docs/cover.png" alt="streaming-ingestion-reference" width="100%">
+
 Near-real-time ingestion from **Pub/Sub to BigQuery with Apache Beam**: every message is validated against an event contract, rejects go to a dead-letter table with the reason, and metrics are aggregated by **event time** in 5-minute windows that are revised when late data arrives. The infrastructure is Terraform, tested with a mocked provider.
 
 This is a from-scratch reference implementation with synthetic events. It is the shape of event-driven pipelines I build on GCP, and the hot path of the [near-real-time orders case study](https://github.com/Renato425636/data-system-design/blob/main/case-studies/near-real-time-orders.md).
@@ -62,6 +64,17 @@ python -m streaming.pipeline --runner=DataflowRunner --project=$PROJECT \
   --region=southamerica-east1 --subscription=projects/$PROJECT/subscriptions/orders-ingest \
   --dataset=$PROJECT:streaming --streaming --enable_streaming_engine
 ```
+
+## Related writing
+
+- [Migrating legacy pipelines to serverless without losing trust in the data](https://renato425636.github.io/blog/migracao-serverless/)
+- [Sharing data across 15 teams without copying tables](https://renato425636.github.io/blog/compartilhar-sem-copiar/)
+
+## Author
+
+**Renato Parente**, Data Engineer · São Paulo, Brazil
+
+[Portfolio](https://renato425636.github.io/) · [Blog](https://renato425636.github.io/blog/) · [LinkedIn](https://linkedin.com/in/renato-assis-schiavon-parente) · [GitHub](https://github.com/Renato425636) · renatoassisparente@gmail.com
 
 ## License
 
